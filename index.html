@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libro de Cuentas — Gestor de Gastos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="book">
+
+    <!-- Lomo / tapa del libro con navegación de categorías -->
+    <aside class="spine">
+      <div class="spine-title">
+        <span>LIBRO</span>
+        <span>DE</span>
+        <span>CUENTAS</span>
+      </div>
+
+      <nav class="tabs" id="tabs" aria-label="Filtrar por categoría">
+        <button class="tab active" data-cat="todas">Todas</button>
+        <button class="tab" data-cat="comida">Comida</button>
+        <button class="tab" data-cat="transporte">Transporte</button>
+        <button class="tab" data-cat="vivienda">Vivienda</button>
+        <button class="tab" data-cat="ocio">Ocio</button>
+        <button class="tab" data-cat="salud">Salud</button>
+        <button class="tab" data-cat="otros">Otros</button>
+      </nav>
+
+      <div class="spine-footer">
+        <label for="budget-input">Presupuesto mensual</label>
+        <div class="budget-edit">
+          <span>$</span>
+          <input type="number" id="budget-input" placeholder="0" min="0" inputmode="decimal">
+        </div>
+      </div>
+    </aside>
+
+    <!-- Página principal del ledger -->
+    <main class="page">
+
+      <header class="page-header">
+        <div>
+          <h1>Registro de movimientos</h1>
+          <p class="subtitle" id="today-label"></p>
+        </div>
+
+        <div class="stamps" aria-live="polite">
+          <div class="stamp stamp-income">
+            <span class="stamp-label">Ingresos</span>
+            <span class="stamp-amount" id="income-amount">$0</span>
+          </div>
+          <div class="stamp stamp-expense">
+            <span class="stamp-label">Gastos</span>
+            <span class="stamp-amount" id="expense-amount">$0</span>
+          </div>
+          <div class="stamp stamp-balance" id="balance-stamp">
+            <span class="stamp-label">Balance</span>
+            <span class="stamp-amount" id="balance-amount">$0</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="budget-alert" id="budget-alert" hidden></div>
+
+      <!-- Formulario para nuevo movimiento / edición -->
+      <form class="entry-form" id="entry-form" novalidate>
+        <input type="hidden" id="edit-id">
+
+        <div class="field field-desc">
+          <input type="text" id="desc-input" placeholder="Descripción (ej: Almuerzo)" maxlength="60">
+          <span class="field-error" id="desc-error"></span>
+        </div>
+
+        <div class="field">
+          <input type="number" id="amount-input" placeholder="Monto" min="0.01" step="0.01">
+          <span class="field-error" id="amount-error"></span>
+        </div>
+
+        <select id="type-input" aria-label="Tipo de movimiento">
+          <option value="gasto">Gasto</option>
+          <option value="ingreso">Ingreso</option>
+        </select>
+
+        <select id="cat-input" aria-label="Categoría">
+          <option value="comida">Comida</option>
+          <option value="transporte">Transporte</option>
+          <option value="vivienda">Vivienda</option>
+          <option value="ocio">Ocio</option>
+          <option value="salud">Salud</option>
+          <option value="otros">Otros</option>
+        </select>
+
+        <input type="date" id="date-input" aria-label="Fecha">
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Anotar</button>
+          <button type="button" id="cancel-edit-btn" hidden>Cancelar</button>
+        </div>
+      </form>
+
+      <!-- Barra de búsqueda y exportar -->
+      <div class="toolbar">
+        <input type="search" id="search-input" placeholder="Buscar por descripción…" aria-label="Buscar movimiento">
+        <button type="button" id="export-btn">Exportar CSV</button>
+      </div>
+
+      <!-- Renglones del ledger -->
+      <section class="ledger-wrap">
+        <div class="ledger-head">
+          <span>Descripción</span>
+          <span>Categoría</span>
+          <span>Fecha</span>
+          <span class="right">Monto</span>
+          <span></span>
+        </div>
+        <ul class="ledger" id="ledger-list"></ul>
+        <p class="empty-state" id="empty-state">No hay movimientos que coincidan. Anota uno arriba ↑</p>
+      </section>
+
+      <!-- Resumen por categoría -->
+      <section class="summary">
+        <h2>Gasto por categoría</h2>
+        <div class="chart" id="chart"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal de confirmación de borrado -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" role="alertdialog" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <div class="modal-stamp">ANULAR</div>
+      <h3 id="modal-title">¿Eliminar este movimiento?</h3>
+      <p id="modal-desc">Esta acción no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel">Cancelar</button>
+        <button type="button" id="modal-confirm">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
